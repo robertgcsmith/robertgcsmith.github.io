@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.title }} – {{ site.description }}</title>
+    <title>{% if page.layout == 'home' %}Robert G. C. Smith – Machine Learning Research{% else %}{% if page.title %}{{ page.title }} – {% endif %}{{ site.title }} – {{ site.description }}{% endif %}</title>
 
     {% include meta.html %}
 
