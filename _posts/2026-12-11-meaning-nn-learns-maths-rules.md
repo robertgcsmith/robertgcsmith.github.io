@@ -65,7 +65,7 @@ The answer is not quite as straightforward as one might initially think.
 
 The first thing to notice is that mathematical expressions are more than collections of symbols. They possess structure, and that structure determines how symbols are interpreted. What we have is a very simple example of mathematical structure, wherein, for our two expressions, the distinction can be represented using their underlying expression trees. In the first case, multiplication is the outermost operation, while addition is evaluated within it. In the second, addition is the outermost operation, with multiplication occurring inside.
 
-[Give expression trees illustration to render in markdown or python]
+![Expression trees illustrating how bracket placement changes the structure of arithmetic expressions.]({{ 'images/expression_trees.svg' | relative_url }})
 
 We might say that the same symbols are being composed according to different rules. This leads us to a familiar idea from mathematics and computer science: *compositionality*. Roughly speaking, a compositional system determines the meaning of a complex expression from the meanings of its parts and the rules by which those parts are combined. So, in the present case, for arithmetic expressions we can make this fairly precise. If $\text{val}(e)$ denotes the value of a parsed expression $e$, then we might define
 
