@@ -3,11 +3,11 @@ layout: post
 title: "What does it mean for a neural network to learn a rule?"
 date: 2026-12-11
 
-image: "images/Grammar_Parse_Trees.png"
-banner: "images/Grammar_Parse_Trees.png"
+image: "images/Parse_Tree_Derivations.svg"
+banner: "images/Parse_Tree_Derivations.svg"
 banner_alt: "Example of a parse tree"
-banner_caption: "Parse tree. Wikipedia. Creative Commons. Courtesy of AIProf."
-
+banner_caption: "Two different parse trees from the same input"
+banner_credits: "Wikipedia. Creative Commons. Courtesy of Pat Hawks."
 category: Mathematical Reasoning
 
 abstract: " What does it mean for a neural network to learn a mathematical rule? Starting with two elementary arithmetic expressions, in this note I explore compositionality, shortcut learning, and the distinction between successful mathematical predictions and the computational mechanisms responsible for them, in light of recent advances in AI-assisted mathematical discovery."
