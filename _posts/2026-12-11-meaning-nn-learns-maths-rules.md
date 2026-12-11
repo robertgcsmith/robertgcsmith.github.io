@@ -12,7 +12,7 @@ category: Mathematical Reasoning
 
 abstract: " What does it mean for a neural network to learn a mathematical rule? Starting with two elementary arithmetic expressions, in this note I explore compositionality, shortcut learning, and the distinction between successful mathematical predictions and the computational mechanisms responsible for them, in light of recent advances in AI-assisted mathematical discovery."
 
-tags: Machine Learning, Mathematical Reasoning, Compositional Generalisation, Shortcut Learning, Out-of-Distribution Generalisation, AI-Assisted Mathematics, Formal Verification
+tags: [Machine Learning, Mathematical Reasoning, Compositional Generalisation, Shortcut Learning, Out-of-Distribution Generalisation, AI-Assisted Mathematics, Formal Verification]
 
 mathjax: true
 permalink: /what-does-it-mean-for-a-neural-network-to-learn-a-rule/
