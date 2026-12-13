@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Research Note #2: What does it mean for a neural network to learn a rule?"
+title: "Research Notes #2: What does it mean for a neural network to learn a rule?"
 date: 2026-12-11
 
 image: "images/Parse_Tree_Derivations.svg"
