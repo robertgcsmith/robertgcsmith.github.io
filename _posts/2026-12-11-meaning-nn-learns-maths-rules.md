@@ -10,7 +10,7 @@ banner_caption: "Two different parse trees from the same input"
 banner_credit: "Wikipedia. Creative Commons. Courtesy of Pat Hawks."
 category: Mathematical Reasoning
 
-abstract: abstract: "What does it mean for a neural network to learn a mathematical rule? In light of recent advances in AI assisted mathematical discovery, I explore the distinction between successful mathematical reasoning, systematic generalisation, and the computational mechanisms responsible for them. I also consider how mathematical capabilities may be distributed across learned representations, specialised architectures, search procedures, and external verification, before reflecting on the broader problem of scientific discovery."
+abstract: abstract: "In light of recent advances in AI assisted mathematical discovery, I explore the distinction between successful mathematical reasoning, systematic generalisation, and the computational mechanisms responsible for them."
 
 tags: [Machine Learning, Mathematical Reasoning, Compositional Generalisation, Shortcut Learning, Out-of-Distribution Generalisation, AI Assisted Mathematics, Formal Verification]
 
