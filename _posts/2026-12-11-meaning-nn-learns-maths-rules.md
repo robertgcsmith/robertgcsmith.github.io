@@ -5,9 +5,9 @@ date: 2026-12-11
 
 image: "images/darkmode_erdos_openai.png"
 banner: "images/darkmode_erdos_openai.png"
-banner_alt: "Example of a parse tree"
-banner_caption: "Two different parse trees from the same input"
-banner_credit: "Wikipedia. Creative Commons. Courtesy of Pat Hawks."
+banner_alt: "Geometric illustration of the Erdős unit distance problem."
+banner_caption: "The Erdős unit distance conjecture, disproved by an OpenAI reasoning model through an unexpected connection between discrete geometry and algebraic number theory. The result raises important questions about mathematical reasoning, compositional generalisation, and the nature of learned computation."
+banner_credit: "OpenAI, ‘An OpenAI model has disproved a central conjecture in discrete geometry’ (20 May 2026)."
 category: Mathematical Reasoning
 
 abstract: "In light of recent advances in AI assisted mathematical discovery, I explore the distinction between successful mathematical reasoning, systematic generalisation, and the computational mechanisms responsible for them."
