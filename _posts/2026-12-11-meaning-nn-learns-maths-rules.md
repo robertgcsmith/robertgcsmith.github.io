@@ -3,8 +3,8 @@ layout: post
 title: "Research notes #2: What does it mean for a neural network to learn a rule?"
 date: 2026-12-11
 
-image: "images/Dark_Mode.svg"
-banner: "images/Dark_Mode.svg"
+image: "images/darkmode_erdos_openai.png"
+banner: "images/darkmode_erdos_openai.png"
 banner_alt: "Example of a parse tree"
 banner_caption: "Two different parse trees from the same input"
 banner_credit: "Wikipedia. Creative Commons. Courtesy of Pat Hawks."
