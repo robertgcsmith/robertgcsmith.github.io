@@ -20,12 +20,6 @@ comments: true
 ---
 I recently had to give a presentation about a paper that I am working on. It was about mathematical reasoning and extrapolation. One of the opening points of my talk highlighted how, in motivating the work, I found myself returning to what seems to be a fundamental tension in modern AI research. On the one hand, we have entered an age of mathematical breakthrough, with modern reasoning systems contributing to some remarkably difficult mathematical problems. One of the most recent examples is the astonishing and now formally verified proof of the [Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis), which I wrote about [here](https://tracingcurves.wordpress.com/2026/11/23/the-music-of-the-primes-and-the-string-vacuum/). On the other hand, we have empirical evidence from a number of studies of language models that suggest they remain sensitive to relatively elementary variations in something as simple as primary school arithmetic. How can both things be true?
 
-{% include figure.html
-   src="[/images/LSTM_hidden_state.png](https://commons.wikimedia.org/wiki/File:Riemann3d_Re_0.1_to_0.9_Im_1_to_51.ogg)"
-   alt="Riemann hypothesis"
-   caption="<a href="https://commons.wikimedia.org/wiki/File:Riemann3d_Re_0.1_to_0.9_Im_1_to_51.ogg">Sandroamt</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons"
-%}
-
 There is also a question, which points back to a discussion in a previous [research note](https://rgcsmith.com/convergence-is-not-counting/): namely, how much of mathematical reasoning needs to be learned inside a neural network, and how much can emerge from the interaction between learned heuristics, systematic search, and external tools? To put it more pointedly, the correctness of a mathematical result, the reliability of the computational process that produced it, and the mathematical rules represented within the neural network are three different, albeit related, questions. I think much of the subtlety in the literature begins to make sense when we distinguish these questions. 
 
 ## Mathematical discovery and the wider computational system
@@ -54,12 +48,6 @@ This is not to diminish the significance of these achievements or to suggest tha
 Returning to the opening question, there is evidence that particular neural models remain surprisingly sensitive to changes that ought not to matter mathematically. [Mirzadeh et al.](https://machinelearning.apple.com/research/gsm-symbolic) found that changing numerical values or introducing irrelevant information could substantially affect performance on grade school mathematical problems. [Shojaee et al. (2025)](https://machinelearning.apple.com/research/illusion-of-thinking), in *The Illusion of Thinking*, identified limitations in the reasoning models they studied as the complexity of controlled puzzles increased. There is also the rather curious work of [Xie et al.](https://arxiv.org/abs/2410.14979), who investigated how modifying familiar cognitive reflection problems can reveal sensitivity to previously encountered problem patterns. These findings concern particular tasks, models, and evaluation conditions, rather than the limits of neural reasoning in general.
 
 An interesting contrast is provided by [Nanda et al. (2023)](https://arxiv.org/abs/2301.05217). In studying small transformers trained to perform modular addition, the authors found that the networks they examined made use of Fourier representations and trigonometric identities. There is a lovely mathematical idea here. We can add two numbers modulo $p$ by adding the corresponding angles on a circle. It is quite possible, then, for a network to learn a systematic procedure by statistical means and for that procedure to look rather different from the one we had in mind.
-
-{% include figure.html
-   src="images/nanda_modular_addition.png"
-   alt="Architecture of a one-layer transformer trained on modular addition."
-   caption="One-layer transformer for modular addition, borrowed from Nanda et al. (2023)."
-%}
 
 Perhaps equally interesting is the paper by Nikankin et al. (2025), [*Arithmetic Without Algorithms: Language Models Solve Math with a Bag of Heuristics*](https://proceedings.iclr.cc/paper_files/paper/2025/hash/8c5f30296296d2ae402ebbd09aaa9c12-Abstract-Conference.html). Using causal analysis of neural components, the authors found evidence that arithmetic behaviour in the models they examined depended on collections of relatively simple numerical heuristics rather than a single systematic arithmetic algorithm. Of course, these findings are not a proof that all neural networks necessarily operate in this way. Nor do they establish which mechanisms were responsible for the mathematical breakthroughs discussed earlier. What they do illustrate, together with the work by Nanda et al., is the variety of mathematical computations that statistical learning can produce.
 
