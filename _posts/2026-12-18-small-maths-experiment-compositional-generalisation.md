@@ -84,7 +84,7 @@ $$
 
 There is a curious little observation here: the difference does not depend on $b$. For $a=2$, $b=3$, and $c=4$, the difference is $4$, just as in the opening example. But if $a=1$, or if $c=0$, the two expressions have exactly the same value despite their different structures.
 
-This is a small detail, but it is actually significant and matters when thinking about how we might test mathematical reasoning. If two expressions have different mathematical structures but identical answers, a network could predict the same value for both without having made any distinction between them. To yhink about this diagnostically, below is an example that distinguish these two interpretations; it shows, in a few lines of code, how we ought to select cases where they actually give different predictions.
+This is a small detail, but it is actually significant and matters when thinking about how we might test mathematical reasoning. If two expressions have different mathematical structures but identical answers, a network could predict the same value for both without having made any distinction between them. To think about this diagnostically, we can generate examples in which the two interpretations give different predictions, alongside cases in which they happen to agree. The former allow us to distinguish between the competing interpretations on the basis of their outputs, whilst the latter do not.
 
 ```python
 from collections import Counter
@@ -113,7 +113,7 @@ Nothing here involves training a neural network. The point is simply to make exp
 
 ## A shortcut that extrapolates and non-identifiability
 
-In fact, we can construct such a procedure using the little observation we made about the difference between our two expressions. Let $a,b,c$ be non-negative integers, so that $a,b,c\in\mathbb{N}_0={0,1,2,\ldots}$. Suppose we read off the three numbers in order and set $s=1$ if the expression begins with a digit and $s=0$ if it begins with an opening bracket. Consider
+In fact, we can construct such a procedure using the little observation we made about the difference between our two expressions. Let $a,b,c$ be non-negative integers, so that $a,b,c\in\mathbb{N}_0=\{0,1,2,\ldots \}$. Suppose we read off the three numbers in order and set $s=1$ if the expression begins with a digit and $s=0$ if it begins with an opening bracket. Consider
 
 $$
 g(a,b,c,s)=ab+c+s(a-1)c.
@@ -170,11 +170,11 @@ print(f"Extra brackets around a: {around_a}/{n}")
 
 Running the two code snippets in order, we obtain the following results:
 
-``python
+```text
 Original templates: 686/686
 Extra brackets around the sum: 343/343
 Extra brackets around a: 91/343
-``
+```
 
 There is something rather amusing about these findings. Not only does our procedure correctly evaluate all 686 expressions generated from the original templates, including examples involving numbers as large as a trillion, but it also correctly evaluates all 343 expressions in which we introduce an additional pair of brackets around the sum. Yet we can cause it to fail simply by placing a redundant pair of brackets around the first operand.
 
