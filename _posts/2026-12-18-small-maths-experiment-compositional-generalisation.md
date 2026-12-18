@@ -16,9 +16,9 @@ mathjax: true
 permalink: /a-small-mathematical-experiment-compositional-generalisation/
 comments: true
 ---
-In a previous [research note](https://rgcsmith.com/what-does-it-mean-for-a-neural-network-to-learn-a-rule/), we discussed the distinction between the correctness of a mathematical result, the reliability of the computational process that produced it, and the mathematical rules represented within a neural network. These are three different, albeit related, questions within the scope of a research programme that investigates what it means for a neural network to learn mathematical rules.
+In a previous [research note](https://rgcsmith.com/what-does-it-mean-for-a-neural-network-to-learn-a-rule/), we discussed the distinction between the correctness of a mathematical result, the reliability of the computational process that produced it, and the mathematical rules represented within a neural network. In particular, we explored how these are three different, albeit related, questions within the scope of a larger research programme that investigates what it means for a neural network to learn mathematical rules.
 
-There is a much smaller question we might extract from that discussion, one which lends itself to a rather simple mathematical experiment. If a computational procedure gives the correct answers even when we extend the numerical inputs far beyond a familiar range, what does this tell us about the mathematical rule it implements? In particular, does successful numerical extrapolation establish that the procedure has acquired the compositional structure of the problem?
+Reflecting on that note a bit more, it occurred to me that there is a much smaller question we might extract from the overall discussion, one which lends itself to a rather simple mathematical experiment. The motivation of this post is simply to ask: if a computational procedure gives the correct answers even when we extend the numerical inputs far beyond a familiar range, what does this tell us about the mathematical rule it implements? Does successful numerical extrapolation establish that the procedure has acquired the compositional structure of the problem?
 
 To make the problem concrete, and for a bit of fun, let us consider the following two simple expressions
 
@@ -32,7 +32,7 @@ $$
 (2\times3)+4=10.
 $$
 
-Although extremely simple, there is something rather interesting about this pair of expressions. Notice that they have been chosen because they contain precisely the same characters, including the same numbers, operators, and exactly one pair of brackets. Even the order of the numbers and operators is identical if we ignore the brackets. Yet the answers are different. Of course, there is nothing mysterious about this mathematically. In the first expression, the brackets tell us to add $3$ and $4$ before multiplying the result by $2$. In the second, we multiply $2$ and $3$ before adding $4$, as ordinary operator precedence would already require.
+Although extremely simple, there is something rather interesting about this pair. Notice that they have been chosen because they contain precisely the same characters, including the same numbers, operators, and exactly one pair of brackets. Even the order of the numbers and operators is identical if we ignore the brackets. Yet the answers are different. Of course, there is nothing mysterious about this mathematically. In the first expression, the brackets tell us to add $3$ and $4$ before multiplying the result by $2$. In the second, we multiply $2$ and $3$ before adding $4$, as ordinary operator precedence would already require.
 
 Now suppose we give both expressions to a neural network trained to evaluate arithmetic. At this point, we don't need to be too specific about architecture. The leading question is: what, exactly, would it mean for the network to have learned the underlying rules?
 
@@ -42,21 +42,25 @@ The answer is not quite as straightforward as one might initially think.
 
 ## A question of structure
 
-The first thing to notice is that mathematical expressions are more than collections of symbols. They possess structure, and that structure determines how symbols are interpreted. For our two expressions, the distinction can be represented using their underlying expression trees. In the first case, multiplication is the outermost operation, while addition is evaluated within it. In the second, addition is the outermost operation, with multiplication occurring inside.
+The first thing to notice is that mathematical expressions are more than collections of symbols. They possess structure, and that structure determines how symbols are interpreted. For our two expressions above, the distinction can be represented using their underlying expression trees. In the first case, multiplication is the outermost operation, while addition is evaluated within it. In the second, addition is the outermost operation, with multiplication occurring inside.
 
 ![Expression trees illustrating how bracket placement changes the structure of arithmetic expressions.]({{ 'images/expression_trees.svg' | relative_url }})
 
-We might say that the same symbols are being composed in different ways according to the same mathematical rules. This leads us to a familiar idea from mathematics and computer science: compositionality. Roughly speaking, a compositional system determines the meaning of a complex expression from the meanings of its parts and the rules by which those parts are combined. For arithmetic expressions, we can make this fairly precise. If $\text{val}(e)$ denotes the value of a parsed expression $e$, then we might define
-\[
+We might say that the same symbols are being composed in different ways according to the same mathematical rules. This leads us to a familiar idea from mathematics and computer science known as *compositionality*. Roughly speaking, a compositional system determines the meaning of a complex expression from the meanings of its parts and the rules by which those parts are combined. For arithmetic expressions, we can make this fairly precise. If $\text{val}(e)$ denotes the value of a parsed expression $e$, then we might define
+
+$$
 \text{val}(n)=n
-\]
+$$
+
 for a numerical literal $n$, together with the recursive rules
-\[
+
+$$
 \begin{aligned}
 \text{val}(u+v)&=\text{val}(u)+\text{val}(v),\\
 \text{val}(u\times v)&=\text{val}(u)\text{val}(v).
 \end{aligned}
-\]
+$$
+
 Here, $u$ and $v$ represent sub-expressions identified by the syntax. Brackets and operator precedence determine the grouping of the operations.
 
 These rules are simple, but they are surprisingly powerful. We need not memorise the value of every possible arithmetic expression. Instead, we can evaluate new expressions by repeatedly applying the same operations to their constituent parts.
@@ -64,16 +68,16 @@ These rules are simple, but they are surprisingly powerful. We need not memorise
 I find this distinction particularly interesting in the context of neural networks because a sequence model need not be given an explicit expression tree. It might receive a sequence of symbols and be trained to learn a function that maps that sequence to the desired output. The question is whether the learned computation reflects the compositional structure of the mathematical language, or whether it relies on more restricted patterns in the examples encountered during training.
 
 Let us generalise our opening example slightly. Consider the two expressions
-\[
+$$
 a(b+c)\qquad\text{and}\qquad(ab)+c.
-\]
+$$
 By elementary algebra,
-\[
+$$
 \begin{aligned}
 a(b+c)-(ab+c)&=ab+ac-ab-c\\
 &=(a-1)c.
 \end{aligned}
-\]
+$$
 There is a curious little observation here: the difference does not depend on $b$.
 
 For $a=2$, $b=3$, and $c=4$, the difference is $4$, just as in the opening example. But if $a=1$, or if $c=0$, the two expressions have exactly the same value despite their different structures.
