@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "A small mathematical experiment in compositional generalisation"
-date: 2026-12-11
+date: 2026-12-18
 
 image: "images/Parse_Tree_Derivations.svg"
 banner: "images/Parse_Tree_Derivations.svg"
