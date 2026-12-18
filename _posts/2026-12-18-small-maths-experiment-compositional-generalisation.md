@@ -10,7 +10,7 @@ banner_caption: "Two different parse trees from the same input"
 banner_credit: "Wikipedia. Creative Commons. Courtesy of Pat Hawks."
 category: Mathematical Reasoning
 
-abstract: abstract: "Starting with two elementary arithmetic expressions, in this note I explore compositionality, shortcut learning, and the distinction between successful mathematical predictions and the computational mechanisms responsible for them, in light of recent advances in AI-assisted mathematical discovery."
+abstract: "Starting with two elementary arithmetic expressions, in this note I explore compositionality, shortcut learning, and the distinction between successful mathematical predictions and the computational mechanisms responsible for them, in light of recent advances in AI-assisted mathematical discovery."
 tags: [Machine Learning, Mathematical Reasoning, Compositional Generalisation, Shortcut Learning, Out-of-Distribution Generalisation, AI Assisted Mathematics, Formal Verification]
 mathjax: true
 permalink: /a-small-mathematical-experiment-compositional-generalisation/
