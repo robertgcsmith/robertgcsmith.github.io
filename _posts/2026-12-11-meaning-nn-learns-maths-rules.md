@@ -12,7 +12,7 @@ category: Mathematical Reasoning
 
 abstract: "In light of recent advances in AI assisted mathematical discovery, I explore the distinction between successful mathematical reasoning, systematic generalisation, and the computational mechanisms responsible for them."
 
-tags: [Machine Learning, Mathematical Reasoning, Compositional Generalisation, Shortcut Learning, Out-of-Distribution Generalisation, AI Assisted Mathematics, Formal Verification]
+tags: [Machine Learning, Mathematical Reasoning, Compositional Generalisation, Shortcut Learning, Out-of-Distribution Generalisation, AI Assisted Mathematics, Formal Verification, Large Language Models, Mechanistic Interpretability, Scientific Machine Learning, AI for Science]
 
 mathjax: true
 permalink: /what-does-it-mean-for-a-neural-network-to-learn-a-rule/
