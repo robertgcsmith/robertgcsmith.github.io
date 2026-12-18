@@ -113,7 +113,7 @@ Nothing here involves training a neural network. The point is simply to make exp
 
 ## A shortcut that extrapolates and non-identifiability
 
-In fact, we can construct such a procedure using the little observation we made about the difference between our two expressions. Let $a,b,c$ be non-negative integers, so that $a,b,c\in\mathbb{N}_0=\{0,1,2,\ldots \}$. Suppose we read off the three numbers in order and set $s=1$ if the expression begins with a digit and $s=0$ if it begins with an opening bracket. Consider
+In fact, we can construct such a procedure using the little observation we made about the difference between our two expressions. Let $a,b,c$ be non-negative integers, so that $a,b,c\in\mathbb{N}_0= \{ 0,1,2,\ldots \}$. Suppose we read off the three numbers in order and set $s=1$ if the expression begins with a digit and $s=0$ if it begins with an opening bracket. Consider
 
 $$
 g(a,b,c,s)=ab+c+s(a-1)c.
