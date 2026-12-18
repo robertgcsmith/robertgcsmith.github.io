@@ -67,20 +67,22 @@ These rules are simple, but they are surprisingly powerful. We need not memorise
 
 I find this distinction particularly interesting in the context of neural networks because a sequence model need not be given an explicit expression tree. It might receive a sequence of symbols and be trained to learn a function that maps that sequence to the desired output. The question is whether the learned computation reflects the compositional structure of the mathematical language, or whether it relies on more restricted patterns in the examples encountered during training.
 
-Let us generalise our opening example slightly. Consider the two expressions
+With these definitions in place, let us now return to our earlier expressions generalise them slightly. Consider the two expressions
+
 $$
 a(b+c)\qquad\text{and}\qquad(ab)+c.
 $$
+
 By elementary algebra,
+
 $$
 \begin{aligned}
 a(b+c)-(ab+c)&=ab+ac-ab-c\\
 &=(a-1)c.
 \end{aligned}
 $$
-There is a curious little observation here: the difference does not depend on $b$.
 
-For $a=2$, $b=3$, and $c=4$, the difference is $4$, just as in the opening example. But if $a=1$, or if $c=0$, the two expressions have exactly the same value despite their different structures.
+There is a curious little observation here: the difference does not depend on $b$. For $a=2$, $b=3$, and $c=4$, the difference is $4$, just as in the opening example. But if $a=1$, or if $c=0$, the two expressions have exactly the same value despite their different structures.
 
 This is a small detail, but it matters when thinking about how we might test mathematical reasoning. If two expressions have different structures but identical answers, a network could predict the same value for both without having made any distinction between their structures. To construct diagnostic examples that distinguish these two interpretations, therefore, we ought to select cases where they actually give different predictions.
 
