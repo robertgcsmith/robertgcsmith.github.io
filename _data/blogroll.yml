@@ -3,6 +3,10 @@
   url: https://colah.github.io/
   description: "Christopher Olah's research blog"
 
+- name: "the singularity is nearer"
+  url: https://geohot.github.io/blog/
+  description: "Blog by George Hotz"
+
 - name: "Terence Tao"
   url: https://terrytao.wordpress.com/
   description: "Terry Tao’s blog"
